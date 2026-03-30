@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "cargo build",
+            "type": "shell",
+            "command": "cargo build",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "cargo build release",
+            "type": "shell",
+            "command": "cargo build --release",
+            "group": "build",
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "cargo flash (probe-rs)",
+            "type": "shell",
+            "command": "probe-rs run --chip STM32H723VGTx target/thumbv7em-none-eabihf/debug/stm32h723-app",
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "cargo size",
+            "type": "shell",
+            "command": "cargo size -- -A",
+            "group": "none",
+            "problemMatcher": []
+        }
+    ]
+}

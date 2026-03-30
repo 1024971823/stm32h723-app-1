@@ -1,0 +1,56 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "probe-rs Debug",
+            "type": "probe-rs-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "chip": "STM32H723VGTx",
+            "flashingConfig": {
+                "flashingEnabled": true,
+                "resetAfterFlashing": true,
+                "haltAfterReset": true
+            },
+            "coreConfigs": [
+                {
+                    "coreIndex": 0,
+                    "programBinary": "${workspaceFolder}/target/thumbv7em-none-eabihf/debug/stm32h723-app",
+                    "svdFile": "${workspaceFolder}/.vscode/STM32H723.svd"
+                }
+            ]
+        },
+        {
+            "name": "probe-rs Release",
+            "type": "probe-rs-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "chip": "STM32H723VGTx",
+            "flashingConfig": {
+                "flashingEnabled": true,
+                "resetAfterFlashing": true,
+                "haltAfterReset": true
+            },
+            "coreConfigs": [
+                {
+                    "coreIndex": 0,
+                    "programBinary": "${workspaceFolder}/target/thumbv7em-none-eabihf/release/stm32h723-app",
+                    "svdFile": "${workspaceFolder}/.vscode/STM32H723.svd"
+                }
+            ]
+        },
+        {
+            "name": "OpenOCD + Cortex-Debug",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/target/thumbv7em-none-eabihf/debug/stm32h723-app",
+            "configFiles": ["${workspaceFolder}/openocd.cfg"],
+            "svdFile": "${workspaceFolder}/.vscode/STM32H723.svd",
+            "device": "STM32H723VGTx",
+            "runToEntryPoint": "main",
+            "preLaunchTask": "cargo build"
+        }
+    ]
+}

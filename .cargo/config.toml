@@ -1,0 +1,13 @@
+[target.thumbv7em-none-eabihf]
+# 使用 probe-rs 作为烧录/调试工具（推荐）
+runner = "probe-rs run --chip STM32H723VGTx"
+
+# 或使用 OpenOCD
+# runner = "openocd -f openocd.cfg -c 'program target/thumbv7em-none-eabihf/debug/stm32h723-app verify reset exit'"
+
+rustflags = [
+  "-C", "link-arg=-Tlink.x",    # cortex-m-rt 链接脚本
+]
+
+[build]
+target = "thumbv7em-none-eabihf"  # Cortex-M7F (硬件浮点)
